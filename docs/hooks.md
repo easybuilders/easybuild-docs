@@ -219,7 +219,7 @@ In all *step* hooks, template values in easyconfig parameters will be resolved w
 That is, if the `%(version)` template is used in for example the `sources` easyconfig parameter,
 it will be replaced with the actual value of the `version` easyconfig parameter whenever the
 `sources` value is used.
-This can be avoided by temporarily disabling templating by wrapping the code in `with self.cfg.disable_templating:`.
+This can be avoided by temporarily disabling templating by wrapping the code in `with self.cfg.disable_templating():`.
 
 There is one notable exception to this:
 Templates in easyconfig parameters are *not* resolved in `parse_hook`,
@@ -264,7 +264,7 @@ To achieve the intended effect, you can either:
     def pre_fetch_hook(self):
         "Example of pre-fetch hook to manipulate list of patches."
         # temporarily disable templating, so changes to 'patches' easyconfig parameter are picked up
-        with self.cfg.disable_templating:
+        with self.cfg.disable_templating():
             # add patch
             self.cfg['patches'].append('example.patch')
         # templating state restored
